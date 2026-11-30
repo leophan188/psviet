@@ -116,44 +116,29 @@
     ]),
   ];
   // ---------- Bài cá nhân: chủ shop tự đăng bằng Facebook cá nhân (vào nhóm, trang cá nhân) ----------
-  // Giọng ngôi thứ nhất, nói chuyện với anh em, nhưng vẫn nói rõ máy bán qua shop của mình (không giả làm người bán lẻ)
-  const plainName = p => String(p.name || '').replace(/\s*\(free game\)\s*/ig, ' ').trim();
-  const driveText = p => p.drive === 'digital' ? 'bản Digital (không ổ đĩa)' : 'bản có ổ đĩa';
-  const lowerFirst = t => String(t || '').replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase());   // "Tay cầm, HDMI" → "tay cầm, HDMI"
-  const upperFirst = t => String(t || '').replace(/^\p{Ll}/u, c => c.toUpperCase());
-  const gamesLink = () => `🎮 Danh sách game mình cài sẵn cho ae: ${site()}/games.html`;
+  // Ngắn, giọng "em" nói với anh em, không ghi giá: gắn link web để xem chi tiết từng máy
   const zaloOrPhone = () => {
     const s = D().settings || {};
     return s.zalo ? `Zalo ${String(s.zalo).replace(/^https?:\/\/zalo\.me\//, '')}` : s.phone ? `SĐT ${s.phone}` : 'inbox';
   };
-  const PERSONAL_POSTS = [
-    p => join([
-      `Ae nào đang tìm ${catOf(p).name || 'PS5'} thì tham khảo con này của mình nhé 👇`,
-      [`🎮 ${plainName(p)}`, `• ${upperFirst(driveText(p))}${p.storage ? ', SSD ' + p.storage : ''}`, p.condition ? `• Ngoại hình ${p.condition}` : null,
-        p.note ? `• ${p.note}` : null, p.includes ? `• Đủ ${lowerFirst(p.includes)}` : null].filter(Boolean).join('\n'),
-      'Máy mình test kỹ hết trước khi giao: nguồn, quạt, ổ đĩa, HDMI, wifi, tay cầm không drift. Ae cần xem máy thật thì mình quay video gửi luôn.',
-      `Mình bán qua shop của mình là ${BRAND} nên có đổi máy 7 ngày, bảo hành 3 tháng, ship COD toàn quốc – nhận máy kiểm tra rồi mới trả tiền.`,
-      `👉 Giá và ảnh máy: ${productUrl(p)}\n${gamesLink()}`,
-      `Cần gì ae comment hoặc nhắn ${zaloOrPhone()} cho mình nhé 🙌`,
-    ]),
-    p => join([
-      `Có sẵn ${plainName(p)} – máy đẹp${p.condition ? ' ' + p.condition : ''}, test kỹ, có video máy thật 📦`,
-      `Đổi 7 ngày · bảo hành 3 tháng · ship COD toàn quốc (máy bán qua shop mình, ${BRAND}).`,
-      `Xem giá: ${productUrl(p)}`,
-      `Ai cần inbox mình hoặc ${zaloOrPhone()} nhé!`,
-    ]),
-    p => {
-      const c = catOf(p);
-      return join([
-        `Mấy hôm nay nhiều ae nhắn hỏi mình có nên mua ${c.name || 'PS5'} không, mình chia sẻ nhanh 👇`,
-        [c.description, ...(c.bullets || []).map(b => '• ' + b)].filter(Boolean).join('\n') || null,
-        `Con ${plainName(p)} mình đang có: ${[driveText(p), p.storage && 'SSD ' + p.storage, p.condition && 'đẹp ' + p.condition].filter(Boolean).join(', ')}${p.includes ? ', kèm ' + lowerFirst(p.includes) : ''}.`,
-        `Mình làm shop ${BRAND}, máy nào cũng test kỹ trước khi giao, có đổi 7 ngày và bảo hành 3 tháng.`,
-        `👉 Xem máy và giá: ${productUrl(p)}\n${gamesLink()}`,
-        'Ae cần tư vấn thêm thì cứ comment, mình trả lời hết 😄',
-      ]);
-    },
-  ];
+  const lineNames = () => [...new Set(machines().filter(p => p.status !== 'sold').map(p => catOf(p).name).filter(Boolean))].join(', ') || 'PS5';
+  const PERSONAL_IMG = 'assets/may/social/ps5-slim.jpg';
+  function personalTopics() {
+    const may = `${site()}/#may`;
+    return [
+      { id: 'con-it-may', title: 'Em còn ít máy – ai cần máy xem link', image: PERSONAL_IMG, posts: [
+        () => `Em còn ít máy ${lineNames()}, máy đẹp, test kỹ. Bác nào đang cần máy inbox em nhé 🎮\n\n👉 Xem máy và giá: ${may}`,
+        () => `Ae nào đang cần PS5 thì nhắn em, em còn ít máy thôi 😁\nCó bảo hành, ship COD toàn quốc, nhận máy kiểm tra rồi mới trả tiền.\n\nChi tiết từng máy ở đây ạ: ${may}`,
+        () => `Còn vài máy PS5 đẹp cho ae nào cần nha.\nMáy test kỹ, có video máy thật trước khi giao.\n\n👉 ${may}\n💬 ${zaloOrPhone()}`,
+        () => `Máy về ít, ae cần thì nhắn sớm giúp em 🙏\n${lineNames()} – xem máy, giá và video tại: ${may}`,
+      ] },
+      { id: 'gta-vi', title: 'PS5 sẵn sàng chơi GTA VI', image: PERSONAL_IMG, posts: [
+        () => `Ae chuẩn bị chiến GTA VI chưa? 😎\nEm còn ít PS5 đẹp, máy cập nhật phần mềm mới nhất, sẵn sàng chơi GTA VI.\n\n👉 Xem máy: ${may}\nCần tư vấn chọn máy ib em nhé.`,
+        () => `Chơi GTA VI nên lấy máy nào? 🤔\n• PS5 Fat, Slim: chơi tốt, giá dễ chịu\n• PS5 Pro: hình ảnh đẹp nhất nếu nhà có TV 4K\nLưu ý GTA VI chỉ có trên PS5, không có bản PS4.\n\nEm còn ít máy, ae xem chi tiết ở đây: ${may}`,
+        () => `Có sẵn PS5 sẵn sàng chiến GTA VI 🔥\nMáy đẹp, test kỹ, bảo hành 3 tháng, ship COD toàn quốc.\n\nXem máy: ${may}\n💬 ${zaloOrPhone()}\n\n#GTAVI #GTA6 #PS5`,
+      ] },
+    ];
+  }
 
   // Chính sách cài game của shop, lấy nguyên văn từ mục "Chính sách" trên web
   const gamePolicy = () => {
@@ -493,7 +478,7 @@
   }
   const KIND = { machine: ['Bài máy', 'info'], game: ['Bài game', 'hot'], guide: ['Hướng dẫn', 'ok'], shop: ['Giới thiệu shop', 'info'], voice: ['Thuyết minh', 'hot'], series: ['Seri game', 'hot'], personal: ['Cá nhân', 'ok'] };
   const kindOf = s => s.kind || (s.isGame ? 'game' : 'machine');
-  const templatesFor = s => ['guide', 'shop', 'voice', 'series'].includes(kindOf(s)) ? s.item.posts : s.isGame ? gamePostsFor(s.item) : kindOf(s) === 'personal' ? PERSONAL_POSTS : MACHINE_POSTS;
+  const templatesFor = s => ['guide', 'shop', 'voice', 'series', 'personal'].includes(kindOf(s)) ? s.item.posts : s.isGame ? gamePostsFor(s.item) : MACHINE_POSTS;
   const textFor = s => {
     const dr = drafts[s.key] || {};
     // Bài sửa tay từ mẫu cũ (vd. còn ghi giá máy) không dùng nữa
@@ -522,7 +507,7 @@
     return `
       <article class="mk-card${done ? ' is-done' : ''}${editing ? ' is-editing' : ''}" data-key="${esc(s.key)}">
         <header class="mk-card-head">
-          ${s.noTime ? (s.item.platforms || (['machine', 'personal'].includes(kindOf(s)) ? [catOf(s.item).name || 'PS5'] : [])).map(p => `<span class="mk-time">${esc(p)}</span>`).join('') : `<span class="mk-time">${icon('clock')}${esc(s.t)}</span>`}
+          ${s.noTime ? (s.item.platforms || (kindOf(s) === 'machine' ? [catOf(s.item).name || 'PS5'] : [])).map(p => `<span class="mk-time">${esc(p)}</span>`).join('') : `<span class="mk-time">${icon('clock')}${esc(s.t)}</span>`}
           <span class="badge ${KIND[kindOf(s)][1]}">${KIND[kindOf(s)][0]}</span>
           <span class="mk-item">${esc(s.item.title || s.item.name)}</span>
           ${done ? `<a class="badge ok" href="${esc(done.url || '#')}" target="_blank" rel="noopener">${done.status === 'scheduled' ? 'Đã hẹn ' + fmtTime(done.scheduled_for) : 'Đã đăng'}</a>` : ''}
@@ -743,7 +728,7 @@
   const excerpt = s => (textFor(s).split('\n').find(l => l.trim()) || '').replace(/^[^\p{L}\p{N}]+/u, '');
   const rowHtml = s => {
     const done = doneFor(s.key), manual = (drafts[s.key] || {}).manual, img = imgOf(s.item);
-    const chips = (s.item.platforms || (['machine', 'personal'].includes(kindOf(s)) ? [catOf(s.item).name || 'PS5'] : [])).map(p => `<span class="lib-chip">${esc(p)}</span>`).join('');
+    const chips = (s.item.platforms || (kindOf(s) === 'machine' ? [catOf(s.item).name || 'PS5'] : [])).map(p => `<span class="lib-chip">${esc(p)}</span>`).join('');
     return `
       <div class="lib-row${libOpen === s.key ? ' is-open' : ''}" data-key="${esc(s.key)}">
         <span class="lib-thumb${['game', 'series'].includes(kindOf(s)) ? ' is-cover' : ''}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}</span>
@@ -771,7 +756,7 @@
     const byName = (a, b) => (a.item.title || a.item.name).localeCompare(b.item.title || b.item.name, 'vi', { numeric: true });
     const all = {
       machine: machines().map(p => ({ key: 'lib-m-' + p.id, kind: 'machine', noTime: true, item: p, at: new Date(), t: '', label: 'Bài giới thiệu máy' })),
-      personal: machines().map(p => ({ key: 'lib-p-' + p.id, kind: 'personal', noTime: true, item: p, at: new Date(), t: '', label: 'Bài cá nhân (đăng bằng Facebook cá nhân)' })),
+      personal: personalTopics().map(g => ({ key: 'lib-p-' + g.id, kind: 'personal', noTime: true, item: g, at: new Date(), t: '', label: 'Bài cá nhân (đăng bằng Facebook cá nhân)' })),
       // Tab Game: mỗi game 1 bài (game thuyết minh lên đầu), tiếp theo bài seri, bài chủ đề thuyết minh xếp cuối
       game: [...games().filter(g => gpFilter === 'all' || (g.platforms || []).includes(gpFilter))
           .map(g => ({ key: 'game-' + g.id, kind: 'game', isGame: true, noTime: true, item: g, at: new Date(), t: '', label: 'Bài giới thiệu game' }))
@@ -784,7 +769,7 @@
     const q = libQuery.trim().toLowerCase();
     const list = all[libTab].filter(s => !q || (s.item.title || s.item.name).toLowerCase().includes(q));
     const gameCount = p => games().filter(g => p === 'all' || (g.platforms || []).includes(p)).length + seriesFor(p).length + (p === 'PS4' ? 0 : topics.length);
-    const TABS = [['machine', 'Máy', 'gamepad', machines().length], ['personal', 'Cá nhân', 'chat', machines().length], ['game', 'Game', 'star', games().length + series.length + topics.length], ['guide', 'Hướng dẫn', 'shield', all.guide.length], ['shop', 'Shop', 'badge', all.shop.length]];
+    const TABS = [['machine', 'Máy', 'gamepad', machines().length], ['personal', 'Cá nhân', 'chat', all.personal.length], ['game', 'Game', 'star', games().length + series.length + topics.length], ['guide', 'Hướng dẫn', 'shield', all.guide.length], ['shop', 'Shop', 'badge', all.shop.length]];
     $('#view').innerHTML = `${serverNote()}
       <div class="mk-tabs" role="tablist">${TABS.map(([k, t, ic, n]) =>
         `<button class="mk-tab${libTab === k ? ' active' : ''}" type="button" role="tab" aria-selected="${libTab === k}" data-tab="${k}">${icon(ic)}${t}<small>${n}</small></button>`).join('')}</div>
