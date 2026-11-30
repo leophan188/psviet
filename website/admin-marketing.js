@@ -123,19 +123,36 @@
   };
   const lineNames = () => [...new Set(machines().filter(p => p.status !== 'sold').map(p => catOf(p).name).filter(Boolean))].join(', ') || 'PS5';
   const PERSONAL_IMG = 'assets/may/social/ps5-slim.jpg';
-  function personalTopics() {
-    const may = `${site()}/#may`;
+  // Các dòng thông tin dùng chung, lấy từ dữ liệu web (ưu đãi, tình trạng máy, địa chỉ) để sửa trên web là bài tự đổi
+  const perk = (re, fallback) => { const h = (D().highlights || []).find(x => re.test(x.title)); return h ? `${h.title} – ${h.text}` : fallback; };
+  const personalLines = (gameNote = '') => {
+    const s = D().settings || {}, ms = machines().filter(p => p.status !== 'sold');
+    const cond = [...new Set(ms.map(p => p.condition).filter(Boolean))].join(', ');
     return [
-      { id: 'con-it-may', title: 'Em còn ít máy – ai cần máy xem link', image: PERSONAL_IMG, posts: [
-        () => `Em còn ít máy ${lineNames()}, máy đẹp, test kỹ. Bác nào đang cần máy inbox em nhé 🎮\n\n👉 Xem máy và giá: ${may}`,
-        () => `Ae nào đang cần PS5 thì nhắn em, em còn ít máy thôi 😁\nCó bảo hành, ship COD toàn quốc, nhận máy kiểm tra rồi mới trả tiền.\n\nChi tiết từng máy ở đây ạ: ${may}`,
-        () => `Còn vài máy PS5 đẹp cho ae nào cần nha.\nMáy test kỹ, có video máy thật trước khi giao.\n\n👉 ${may}\n💬 ${zaloOrPhone()}`,
-        () => `Máy về ít, ae cần thì nhắn sớm giúp em 🙏\n${lineNames()} – xem máy, giá và video tại: ${may}`,
+      `📦 Máy đang có: ${lineNames()}`,
+      `✅ Máy đẹp${cond ? ' ' + cond : ''}, test kỹ từng máy, có video máy thật trước khi giao`,
+      `🎮 Cài sẵn game cho khách trước khi giao${gameNote} – danh sách game: ${site()}/games.html`,
+      `🛡️ ${perk(/bảo hành/i, 'Bảo hành 3 tháng')}`,
+      `🔄 ${perk(/đổi/i, 'Đổi máy 7 ngày nếu lỗi')}`,
+      `🚚 ${perk(/ship|cod/i, 'Ship COD toàn quốc – kiểm tra rồi thanh toán')}`,
+      `📍 ${s.address || 'Hà Nội'}: ae qua xem và test máy trực tiếp`,
+    ].join('\n');
+  };
+  const personalEnd = () => `👉 Xem máy, giá và video từng máy: ${site()}/#may\n💬 ${zaloOrPhone()} – em trả lời nhanh`;
+  function personalTopics() {
+    const city = (D().settings || {}).address ? '' : 'Hà Nội';
+    const tagCity = city ? `[${city}] ` : '';
+    return [
+      { id: 'con-it-may', title: 'Em còn ít máy – cần bán, ai cần máy xem link', image: PERSONAL_IMG, posts: [
+        () => join([`${tagCity}Cần bán PS5 – em còn ít máy 🎮`, 'Bác nào đang cần máy thì xem giúp em nhé, máy nào cũng em tự test kỹ trước khi giao.', personalLines(), personalEnd()]),
+        () => join([`Ae nào đang cần PS5 thì nhắn em, em còn ít máy thôi 😁${city ? ' Em ở ' + city + ', ship được toàn quốc.' : ''}`, personalLines(), 'Mua online vẫn yên tâm: em quay video đúng máy ae sẽ nhận, nhận hàng kiểm tra xong mới trả tiền.', personalEnd()]),
+        () => join([`${tagCity}Còn vài máy PS5 đẹp cho ae nào cần nha 🔥`, personalLines(), 'Ae chưa biết chọn Fat, Slim hay Pro thì cứ nhắn, em tư vấn theo nhu cầu và ngân sách.', personalEnd()]),
+        () => join([`Máy về ít, ae cần thì nhắn sớm giúp em 🙏`, `${city ? 'Em bán ở ' + city + ', ' : ''}ship COD toàn quốc, có bảo hành đàng hoàng.`, personalLines(), personalEnd()]),
       ] },
       { id: 'gta-vi', title: 'PS5 sẵn sàng chơi GTA VI', image: PERSONAL_IMG, posts: [
-        () => `Ae chuẩn bị chiến GTA VI chưa? 😎\nEm còn ít PS5 đẹp, máy cập nhật phần mềm mới nhất, sẵn sàng chơi GTA VI.\n\n👉 Xem máy: ${may}\nCần tư vấn chọn máy ib em nhé.`,
-        () => `Chơi GTA VI nên lấy máy nào? 🤔\n• PS5 Fat, Slim: chơi tốt, giá dễ chịu\n• PS5 Pro: hình ảnh đẹp nhất nếu nhà có TV 4K\nLưu ý GTA VI chỉ có trên PS5, không có bản PS4.\n\nEm còn ít máy, ae xem chi tiết ở đây: ${may}`,
-        () => `Có sẵn PS5 sẵn sàng chiến GTA VI 🔥\nMáy đẹp, test kỹ, bảo hành 3 tháng, ship COD toàn quốc.\n\nXem máy: ${may}\n💬 ${zaloOrPhone()}\n\n#GTAVI #GTA6 #PS5`,
+        () => join([`${tagCity}Ae chuẩn bị chiến GTA VI chưa? 😎`, 'Em còn ít PS5 đẹp, máy cập nhật phần mềm mới nhất, sẵn sàng chơi GTA VI.', personalLines(' (các game khác, không gồm GTA VI)'), personalEnd()]),
+        () => join(['Chơi GTA VI nên lấy máy nào? 🤔', '• PS5 Fat, Slim: chơi tốt, giá dễ chịu\n• PS5 Pro: hình ảnh đẹp nhất nếu nhà có TV 4K\nLưu ý GTA VI chỉ có trên PS5, không có bản PS4.', 'Em còn ít máy, thông tin máy bên em:', personalLines(' (các game khác, không gồm GTA VI)'), personalEnd()]),
+        () => join([`${tagCity}Có sẵn PS5 sẵn sàng chiến GTA VI 🔥`, personalLines(' (các game khác, không gồm GTA VI)'), personalEnd(), '#GTAVI #GTA6 #PS5 #PS5cu']),
       ] },
     ];
   }
