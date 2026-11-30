@@ -117,10 +117,6 @@
   ];
   // ---------- Bài cá nhân: chủ shop tự đăng bằng Facebook cá nhân (vào nhóm, trang cá nhân) ----------
   // Ngắn, giọng "em" nói với anh em, không ghi giá: gắn link web để xem chi tiết từng máy
-  const zaloOrPhone = () => {
-    const s = D().settings || {};
-    return s.zalo ? `Zalo ${String(s.zalo).replace(/^https?:\/\/zalo\.me\//, '')}` : s.phone ? `SĐT ${s.phone}` : 'inbox';
-  };
   const lineNames = () => [...new Set(machines().filter(p => p.status !== 'sold').map(p => catOf(p).name).filter(Boolean))].join(', ') || 'PS5';
   const PERSONAL_IMG = 'assets/may/social/ps5-slim.jpg';
   // Các dòng thông tin dùng chung, lấy từ dữ liệu web (ưu đãi, tình trạng máy, địa chỉ) để sửa trên web là bài tự đổi
@@ -138,7 +134,8 @@
       `📍 ${s.address || 'Hà Nội'}: ae qua xem và test máy trực tiếp`,
     ].join('\n');
   };
-  const personalEnd = () => `👉 Xem máy, giá và video từng máy: ${site()}/#may\n💬 ${zaloOrPhone()} – em trả lời nhanh`;
+  // Cuối bài: link xem máy + đủ kênh liên hệ (hotline, Zalo, Facebook, Messenger, YouTube, Telegram, web) từ "Thông tin shop"
+  const personalEnd = () => [`👉 Xem máy, giá và video từng máy: ${site()}/#may`, '', 'Liên hệ em:', ...channels().filter(l => !l.startsWith('📍'))].join('\n');
   function personalTopics() {
     const city = (D().settings || {}).address ? '' : 'Hà Nội';
     const tagCity = city ? `[${city}] ` : '';
