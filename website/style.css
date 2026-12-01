@@ -1249,3 +1249,6 @@ html.theme-vt::view-transition-new(root) { animation: theme-reveal .6s cubic-bez
   .lp-cta .btn { flex: 1 1 100%; justify-content: center; }
   .lp .section { padding: 44px 0; }
 }
+
+/* Địa chỉ nhiều chi nhánh (mỗi dòng một chi nhánh trong "Thông tin shop") */
+[data-text="address"] { white-space: pre-line; }

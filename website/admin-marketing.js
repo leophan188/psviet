@@ -56,12 +56,16 @@
   const perksShort = () => (D().highlights || []).map(h => h.title).join(' · ');
   const offerBlock = () => [`🎁 MUA MÁY TẠI ${BRAND} BẠN ĐƯỢC:`, ...perkLines(), `📋 Chính sách bảo hành, đổi trả: ${site()}/#chinh-sach`].join('\n');
   // Đủ các kênh liên hệ của shop; kênh nào chưa điền trong "Thông tin shop" thì bỏ qua
+  // Địa chỉ: mỗi dòng một chi nhánh, dạng "Hà Nội: ..."; cities() lấy tên thành phố trước dấu ":"
+  const addrLines = () => String((D().settings || {}).address || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const cities = () => addrLines().map(l => (l.match(/^([^:]{2,20}):/) || [])[1]).filter(Boolean);
+  const cityText = () => cities().join(' và ') || 'Hà Nội';
   const linkOf = (v, base) => !v ? '' : /^https?:\/\//.test(v) ? v : base + String(v).replace(/^@/, '');
   const channels = () => {
     const s = D().settings || {};
     const zalo = s.zalo && (/^https?:/.test(s.zalo) ? s.zalo : 'https://zalo.me/' + String(s.zalo).replace(/[^\d]/g, ''));
     return [
-      s.address && `📍 Địa chỉ: ${s.address}`,
+      ...addrLines().map(l => `📍 ${l}`),
       zalo && `💬 Chat Zalo tư vấn: ${zalo}`,
       s.phone && `☎️ Hotline: ${s.phone}`,
       s.facebook && `📘 Facebook: ${s.facebook}`,
@@ -131,14 +135,14 @@
       `🛡️ ${perk(/bảo hành/i, 'Bảo hành 3 tháng')}`,
       `🔄 ${perk(/đổi/i, 'Đổi máy 7 ngày nếu lỗi')}`,
       `🚚 ${perk(/ship|cod/i, 'Ship COD toàn quốc – kiểm tra rồi thanh toán')}`,
-      `📍 ${s.address || 'Hà Nội'}: ae qua xem và test máy trực tiếp`,
+      ...(addrLines().length ? addrLines().map(l => `📍 ${l} – ae qua xem và test máy trực tiếp`) : ['📍 Hà Nội: ae qua xem và test máy trực tiếp']),
     ].join('\n');
   };
   // Cuối bài: link xem máy + đủ kênh liên hệ (hotline, Zalo, Facebook, Messenger, YouTube, Telegram, web) từ "Thông tin shop"
   const personalEnd = () => [`👉 Xem máy, giá và video từng máy: ${site()}/#may`, '', 'Liên hệ em:', ...channels().filter(l => !l.startsWith('📍'))].join('\n');
   function personalTopics() {
-    const city = (D().settings || {}).address ? '' : 'Hà Nội';
-    const tagCity = city ? `[${city}] ` : '';
+    const city = cityText();
+    const tagCity = `[${cities().join(' · ') || city}] `;
     return [
       { id: 'con-it-may', title: 'Em còn ít máy – cần bán, ai cần máy xem link', image: PERSONAL_IMG, posts: [
         () => join([`${tagCity}Cần bán PS5 – em còn ít máy 🎮`, 'Bác nào đang cần máy thì xem giúp em nhé, máy nào cũng em tự test kỹ trước khi giao.', personalLines(), personalEnd()]),
@@ -375,7 +379,7 @@
   const BUY_STEPS = [
     ['Nhắn shop', 'Chọn máy hoặc cho shop biết ngân sách qua Zalo, Messenger hoặc Telegram.'],
     ['Xem video máy', 'Shop quay video thật máy bạn sẽ nhận, chốt giá, phụ kiện và game cài sẵn.'],
-    ['Nhận hàng COD', 'Kiểm tra máy khi nhận rồi thanh toán, hoặc ghé shop ở Hà Nội để test trực tiếp.'],
+    ['Nhận hàng COD', 'Kiểm tra máy khi nhận rồi thanh toán, hoặc ghé shop ở Hà Nội, Sài Gòn để test trực tiếp.'],
   ];
   const CHECKLIST = ['Nguồn, quạt, nhiệt độ', 'Ổ đĩa (Standard / ổ rời)', 'Cổng HDMI, USB', 'Wi-Fi, Bluetooth', 'Tay cầm: nút, drift, sạc', 'Gỡ tài khoản cũ, cài đặt gốc'];
   // Máy đầu tiên đang bán của một dòng (để dẫn link thẳng tới máy đó)
@@ -427,7 +431,7 @@
   function shopTopics() {
     const d = D(), s = d.settings || {}, ms = machines(), gs = games(), n = voiceCount();
     const priceList = ms.map(p => `🎮 ${postName(p)}\n👉 ${productUrl(p)}`).join('\n');
-    const where = s.address ? '' : ' tại Hà Nội';
+    const where = ' tại ' + cityText();
     return [
       { id: 'gioi-thieu', title: `Giới thiệu ${BRAND}`, image: SHOP_IMG,
         posts: shopPosts(`PS5 cũ nguyên bản – chơi game THUYẾT MINH TIẾNG VIỆT${where}`,
@@ -458,7 +462,7 @@
           `Chi tiết chính sách: ${site()}/#chinh-sach`, false) },
       { id: 'mua-o-dau', title: s.address ? 'Ghé shop xem máy trực tiếp' : 'Mua máy online, ship COD toàn quốc', image: SHOP_IMG,
         posts: shopPosts(s.address ? 'Ghé shop xem và test máy trực tiếp' : 'Mua máy online, nhận hàng mới trả tiền',
-          [s.address && `📍 ${s.address}`,
+          [addrLines().map(l => `📍 ${l}`).join('\n') || null,
             '🚚 Ở xa? Shop ship COD toàn quốc: kiểm tra máy khi nhận rồi mới thanh toán.',
             ...BUY_STEPS.map(([t, x], i) => `${i + 1}️⃣ ${t}: ${x}`),
             n ? `🎙️ Nhớ báo shop game thuyết minh bạn muốn chơi – shop cài sẵn, nhận máy là nghe tiếng Việt ngay.` : null].filter(Boolean).join('\n'),

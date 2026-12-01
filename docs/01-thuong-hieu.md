@@ -24,7 +24,7 @@
 - "Kiểm tra kỹ – Bảo hành đủ – Chơi yên tâm"
 
 ## Thông tin liên hệ (điền thật)
-- Địa chỉ: [Địa chỉ ở Hà Nội]
+- Địa chỉ: Hà Nội: S201 Vinhomes Smart City · Sài Gòn: 72/7 Trần Tấn, Tân Sơn Nhì, Tân Phú
 - Hotline / Zalo: 0976 609 628
 - Messenger: m.me/[username-page]
 - Telegram: t.me/[username]
@@ -37,7 +37,7 @@
 
 ## Điểm khác biệt (USP)
 1. Ảnh/video thật từng máy, có số serial che một phần
-2. Kiểm tra và test máy trước khi giao; cho xem máy trực tiếp tại Hà Nội
+2. Kiểm tra và test máy trước khi giao; cho xem máy trực tiếp tại Hà Nội và Sài Gòn
 3. Đổi máy 7 ngày bao test, bảo hành 3 tháng (sửa chữa lỗi phần cứng), ghi rõ bằng văn bản
 6. Miễn phí cài game (bản quyền) vào ổ cứng
 4. Ship COD toàn quốc, cho xem hàng [quy định trong chính sách]

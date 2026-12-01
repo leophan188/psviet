@@ -28,7 +28,7 @@ Google Ads tự gắn `gclid` vào link nên web vẫn nhận ra là "google-ads
 
 ### Cài đặt chiến dịch
 - **Mục tiêu:** Tương tác → **Tin nhắn** (Messenger). Khi đã gắn Meta Pixel, có thể thử thêm mục tiêu **Khách hàng tiềm năng / Lượt truy cập** trỏ về trang đích.
-- **Vị trí:** Hà Nội bán kính 30 km (nhóm 1), và toàn quốc (nhóm 2, vì có ship COD).
+- **Vị trí:** Hà Nội và TP.HCM, mỗi nơi bán kính 30 km quanh shop (nhóm 1), và toàn quốc (nhóm 2, vì có ship COD).
 - **Đối tượng:** nam và nữ 18–40 tuổi, sở thích: PlayStation, PlayStation 5, trò chơi điện tử, game console. Để Facebook tự mở rộng (Advantage+).
 - **Ngân sách thử:** 150.000đ/ngày, chia đều 3 mẫu dưới đây, chạy 5–7 ngày rồi tắt mẫu kém nhất.
 - **Ảnh/video:** ảnh máy thật trên nền sạch, hoặc video test máy 15–30 giây (xem kịch bản ở `08-kich-ban-video.md`).
@@ -76,7 +76,7 @@ Mua PS5 cũ online mà vẫn yên tâm như xem tận tay 📹
 2️⃣ Shop quay video đúng chiếc máy bạn sẽ nhận
 3️⃣ Nhận hàng, kiểm tra máy rồi mới thanh toán (COD)
 
-Ở Hà Nội có thể ghé shop test trực tiếp.
+Ở Hà Nội và Sài Gòn có thể ghé shop test trực tiếp.
 PS5 Fat từ 13.900.000đ · Slim 16.900.000đ · Pro 34.900.000đ
 ```
 **Tiêu đề:** Xem video máy thật trước khi mua PS5 cũ
@@ -96,7 +96,7 @@ Shop sẽ gửi video máy thật và báo giá chính xác ngay cho bạn.
 
 ### Cài đặt chiến dịch
 - **Loại:** Tìm kiếm (Search), mục tiêu Lượt truy cập trang web. Tắt "Mạng hiển thị".
-- **Vị trí:** Việt Nam. Có thể tách riêng một nhóm Hà Nội với giá thầu cao hơn.
+- **Vị trí:** Việt Nam. Có thể tách riêng nhóm Hà Nội và TP.HCM (gần shop) với giá thầu cao hơn.
 - **Ngân sách thử:** 100.000đ/ngày. Giá thầu: "Tối đa hoá lượt nhấp", đặt trần khoảng 5.000đ/lượt nhấp.
 - **Link cuối cùng:** link Google Tìm kiếm ở bảng UTM bên trên.
 
@@ -132,14 +132,14 @@ Ship COD Toàn Quốc
 PS5 Slim Cũ 16,9 Triệu
 Test Kỹ Từng Máy
 Nhắn Zalo Nhận Báo Giá
-PSVIET.COM – PS5 Cũ Hà Nội
+PS5 Cũ Hà Nội & Sài Gòn
 ```
 **Mô tả** (tối đa 90 ký tự, nhập cả 4):
 ```
 PS5 Fat, Slim, Pro nguyên bản. Test kỹ, quay video máy thật gửi bạn trước khi giao.
 Ship COD toàn quốc: nhận hàng, kiểm tra máy rồi mới thanh toán. Đổi máy 7 ngày.
 Bảo hành 3 tháng, sửa miễn phí lỗi phần cứng. Nhắn Zalo để được tư vấn chọn máy.
-Ở Hà Nội có thể ghé shop test máy trực tiếp. Giá rõ ràng, chính sách ghi bằng văn bản.
+Ở Hà Nội, Sài Gòn có thể ghé shop test máy. Giá rõ ràng, chính sách bằng văn bản.
 ```
 **Tiện ích:** Cuộc gọi (0976 609 628), Chú thích ("Ship COD toàn quốc", "Đổi máy 7 ngày", "Bảo hành 3 tháng", "Video máy thật").
 

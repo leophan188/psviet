@@ -1,4 +1,4 @@
-# PSVIET.COM – Bán máy PlayStation cũ tại Hà Nội
+# PSVIET.COM – Bán máy PlayStation cũ tại Hà Nội và Sài Gòn
 
 Dự án marketing đa kênh: Website + Fanpage Facebook + Kênh YouTube.
 Mô hình: bán máy PS cũ **nguyên bản**, bảo hành, ship COD toàn quốc.

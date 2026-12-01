@@ -2,7 +2,7 @@
 
 ## Thiết lập
 - Loại page: Cửa hàng / Dịch vụ thương mại điện tử
-- Tên: PSVIET.COM – PS5 Cũ Hà Nội
+- Tên: PSVIET.COM – PS5 Cũ Hà Nội & Sài Gòn
 - Avatar: `website/assets/brand/psviet-logo-512.png` (không dùng logo Sony)
 - Ảnh bìa: ảnh thật các máy xếp gọn + dòng "Ship COD toàn quốc – Đổi máy 7 ngày – Bảo hành 3 tháng"
 - Nút CTA: "Nhắn tin" (Messenger)
@@ -10,12 +10,12 @@
 
 ## Phần giới thiệu (About)
 ```
-PSVIET.COM – chuyên máy PlayStation cũ tại Hà Nội.
+PSVIET.COM – chuyên máy PlayStation cũ tại Hà Nội và Sài Gòn.
 ✔ Máy nguyên bản, kiểm tra kỹ trước khi giao
 ✔ Đổi máy 7 ngày bao test, bảo hành 3 tháng
 ✔ Miễn phí cài game
 ✔ Ship COD toàn quốc
-📍 [Địa chỉ] | ☎ 0976 609 628 (Zalo) | 🌐 [website]
+📍 Hà Nội: S201 Vinhomes Smart City | Sài Gòn: 72/7 Trần Tấn, Tân Sơn Nhì, Tân Phú | ☎ 0976 609 628 (Zalo) | 🌐 [website]
 ```
 
 ## Bài ghim (Pinned)
@@ -27,7 +27,7 @@ Shop cam kết:
 ✅ Máy nguyên bản, test kỹ: ổ đĩa, nguồn, HDMI, tay cầm, wifi
 ✅ Đổi máy 7 ngày bao test, bảo hành 3 tháng
 ✅ Miễn phí cài game vào ổ cứng
-✅ Ship COD toàn quốc, có thể xem máy trực tiếp tại Hà Nội
+✅ Ship COD toàn quốc, có thể xem máy trực tiếp tại Hà Nội và Sài Gòn
 ✅ Ảnh/video thật từng máy
 
 📩 Nhắn Messenger / Zalo 0976 609 628 / Telegram [@user] để nhận bảng giá.

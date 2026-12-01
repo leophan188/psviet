@@ -58,8 +58,17 @@ def _store_ld(site, base):
              'sameAs': [u for u in (s.get('facebook'), s.get('youtube')) if u]}
     if s.get('phone'):
         store['telephone'] = s['phone']
-    if s.get('address'):
-        store['address'] = {'@type': 'PostalAddress', 'streetAddress': s['address'], 'addressCountry': 'VN'}
+    # Mỗi dòng một chi nhánh, dạng "Hà Nội: S201 Vinhomes Smart City"
+    addrs = []
+    for line in str(s.get('address') or '').splitlines():
+        city, sep, street = line.partition(':')
+        if line.strip():
+            a = {'@type': 'PostalAddress', 'streetAddress': (street if sep else line).strip(), 'addressCountry': 'VN'}
+            if sep:
+                a['addressLocality'] = {'Sài Gòn': 'Hồ Chí Minh'}.get(city.strip(), city.strip())
+            addrs.append(a)
+    if addrs:
+        store['address'] = addrs[0] if len(addrs) == 1 else addrs
     hours = re.findall(r'(\d{1,2}):(\d{2})', s.get('hours') or '')
     if len(hours) >= 2:
         store['openingHours'] = 'Mo-Su {:02d}:{}-{:02d}:{}'.format(int(hours[0][0]), hours[0][1], int(hours[1][0]), hours[1][1])
